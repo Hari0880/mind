@@ -1,0 +1,9 @@
+# MindMate AI Engine — Python dependencies
+# Install with: pip install -r requirements.txt
+
+transformers>=4.35.0
+torch>=2.0.0
+sentencepiece>=0.1.99
+
+# Optional: accelerate for faster inference
+# accelerate>=0.24.0

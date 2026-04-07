@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+
+  /* Dark mode root */
+  html.dark body {
+    background-color: #030712;
+    color: #f9fafb;
+  }
+
+  /* Smooth theme transition */
+  *, *::before, *::after {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.2s ease;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-white/20;
+  }
+
+  html.dark .glass-card {
+    @apply bg-gray-800/80 border-gray-700;
+  }
+
+  .nature-gradient {
+    background: linear-gradient(135deg, #fef7f0 0%, #e0f2fe 50%, #faf5ff 100%);
+  }
+
+  html.dark .nature-gradient {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0c1a0f 100%);
+  }
+
+  .healing-button {
+    @apply bg-gradient-to-r from-healing-400 to-nature-400 hover:from-healing-500 hover:to-nature-500 text-white font-medium py-3 px-6 rounded-xl transition-all duration-300 transform hover:scale-105 hover:shadow-lg;
+  }
+
+  .floating-element {
+    @apply animate-float;
+  }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(122,158,135,0.4); border-radius: 99px; }
+html.dark ::-webkit-scrollbar-thumb { background: rgba(100,116,139,0.4); }
